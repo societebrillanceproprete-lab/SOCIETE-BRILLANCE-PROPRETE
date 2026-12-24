@@ -15,6 +15,7 @@
       --carte: #ffffff;
       --texte: #1f2933;
       --muted: #52606d;
+      --bordure: #cbd5e1;
     }
 
     * {
@@ -73,6 +74,9 @@
       font-weight: bold;
       padding: 12px 22px;
       border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
     }
 
     .btn-devis {
@@ -108,30 +112,61 @@
       margin-bottom: 24px;
     }
 
-    .carte {
+    .carte,
+    .devis-box,
+    .contact-box {
       background-color: var(--carte);
       border-radius: 10px;
       padding: 24px;
       box-shadow: 0 6px 18px rgba(15, 76, 129, 0.08);
+      margin-bottom: 24px;
     }
 
-    .carte h2 {
+    .carte h2,
+    .devis-box h2,
+    .contact-box h2 {
       color: var(--bleu);
-      font-size: 1.2rem;
-      margin-bottom: 10px;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .champ {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 14px;
+    }
+
+    label {
+      font-weight: bold;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--bordure);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1rem;
+      background-color: #ffffff;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
     }
 
     .contact-box {
-      background-color: var(--carte);
       border-left: 5px solid var(--bleu);
-      border-radius: 10px;
-      padding: 24px;
-      box-shadow: 0 6px 18px rgba(15, 76, 129, 0.08);
-    }
-
-    .contact-box h2 {
-      color: var(--bleu);
-      margin-bottom: 10px;
     }
 
     .contact-box p {
@@ -158,9 +193,7 @@
     <h1>Société Brillance Propreté</h1>
     <p>Nettoyage à domicile et des bureaux — des espaces sains, propres et accueillants.</p>
     <div class="actions">
-      <a class="btn btn-devis" href="mailto:societebrillanceproprete@gmail.com?subject=Demande%20de%20devis">
-        Demander un devis
-      </a>
+      <a class="btn btn-devis" href="#devis">Demander un devis</a>
       <a class="btn btn-whatsapp" href="https://wa.me/2250584147324?text=Bonjour%20Brillance%20Propret%C3%A9%2C%20je%20souhaite%20un%20devis." target="_blank" rel="noopener">
         WhatsApp
       </a>
@@ -188,6 +221,44 @@
       </section>
     </div>
 
+    <section id="devis" class="devis-box">
+      <h2>Demander un devis rapide</h2>
+      <form id="form-devis">
+        <div class="form-grid">
+          <div class="champ">
+            <label for="nom">Nom ou entreprise *</label>
+            <input type="text" id="nom" required placeholder="Ex. Koné / Cabinet médical">
+          </div>
+          <div class="champ">
+            <label for="telephone">Téléphone / WhatsApp *</label>
+            <input type="tel" id="telephone" required placeholder="Ex. 07 00 00 00 00">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="champ">
+            <label for="service">Type de prestation</label>
+            <select id="service">
+              <option value="Nettoyage à domicile">Nettoyage à domicile</option>
+              <option value="Nettoyage de bureaux">Nettoyage de bureaux</option>
+              <option value="Fin de chantier">Fin de chantier</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="quartier">Quartier / Ville</label>
+            <input type="text" id="quartier" placeholder="Ex. Port-Bouët, Cocody, Marcory">
+          </div>
+        </div>
+
+        <div class="champ">
+          <label for="details">Détails (superficie, fréquence, date souhaitée)</label>
+          <textarea id="details" placeholder="Décrivez votre besoin..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-whatsapp">Envoyer la demande sur WhatsApp</button>
+      </form>
+    </section>
+
     <section class="contact-box">
       <h2>Contact</h2>
       <p>
@@ -208,5 +279,27 @@
   <footer>
     &copy; 2026 Société Brillance Propreté — Tous droits réservés.
   </footer>
+
+  <script>
+    document.getElementById("form-devis").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nom = document.getElementById("nom").value.trim();
+      var tel = document.getElementById("telephone").value.trim();
+      var service = document.getElementById("service").value;
+      var quartier = document.getElementById("quartier").value.trim();
+      var details = document.getElementById("details").value.trim();
+
+      var texte =
+        "Bonjour Brillance Propreté, je souhaite un devis.\n" +
+        "Nom : " + nom + "\n" +
+        "Téléphone : " + tel + "\n" +
+        "Service : " + service +
+        (quartier ? "\nQuartier : " + quartier : "") +
+        (details ? "\nDétails : " + details : "");
+
+      var url = "https://wa.me/2250584147324?text=" + encodeURIComponent(texte);
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
 </body>
 </html>
