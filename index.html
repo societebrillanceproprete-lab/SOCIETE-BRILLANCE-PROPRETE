@@ -9,6 +9,8 @@
       --bleu: #0f4c81;
       --bleu-fonce: #093256;
       --turquoise: #17a2b8;
+      --whatsapp: #25d366;
+      --whatsapp-fonce: #1da851;
       --fond: #f4f7fa;
       --carte: #ffffff;
       --texte: #1f2933;
@@ -43,22 +45,43 @@
     header p {
       font-size: 1.1rem;
       max-width: 600px;
-      margin: 0 auto 22px;
+      margin: 0 auto 24px;
       opacity: 0.95;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
     }
 
     .btn {
       display: inline-block;
-      background-color: #ffffff;
-      color: var(--bleu-fonce);
       text-decoration: none;
       font-weight: bold;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border-radius: 6px;
     }
 
-    .btn:hover {
-      background-color: #e6f0f8;
+    .btn-devis {
+      background-color: #ffffff;
+      color: var(--bleu-fonce);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: #ffffff;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-fonce);
+    }
+
+    .btn-appel {
+      background-color: var(--bleu-fonce);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     main {
@@ -97,7 +120,11 @@
 
     .contact-box h2 {
       color: var(--bleu);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      margin-bottom: 6px;
     }
 
     .contact-box a {
@@ -118,9 +145,17 @@
   <header>
     <h1>Société Brillance Propreté</h1>
     <p>Nettoyage à domicile et des bureaux — des espaces sains, propres et accueillants.</p>
-    <a class="btn" href="mailto:societebrillanceproprete@gmail.com?subject=Demande%20de%20devis">
-      Demander un devis
-    </a>
+    <div class="actions">
+      <a class="btn btn-devis" href="mailto:societebrillanceproprete@gmail.com?subject=Demande%20de%20devis">
+        Demander un devis
+      </a>
+      <a class="btn btn-whatsapp" href="https://wa.me/2250584147324?text=Bonjour%20Brillance%20Propret%C3%A9%2C%20je%20souhaite%20un%20devis." target="_blank" rel="noopener">
+        WhatsApp
+      </a>
+      <a class="btn btn-appel" href="tel:+2250584147324">
+        Appeler
+      </a>
+    </div>
   </header>
 
   <main>
@@ -143,6 +178,14 @@
 
     <section class="contact-box">
       <h2>Contact</h2>
+      <p>
+        Téléphone :
+        <a href="tel:+2250584147324">+225 05 84 14 73 24</a>
+      </p>
+      <p>
+        WhatsApp :
+        <a href="https://wa.me/2250584147324" target="_blank" rel="noopener">Discuter sur WhatsApp</a>
+      </p>
       <p>
         Email :
         <a href="mailto:societebrillanceproprete@gmail.com">societebrillanceproprete@gmail.com</a>
